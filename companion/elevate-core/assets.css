@@ -1,0 +1,25 @@
+.elevate-core-grid {
+	display: grid;
+	gap: 1.5rem;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.elevate-core-card {
+	border: 1px solid #e5eaf0;
+	border-radius: 18px;
+	overflow: hidden;
+	padding: 1.5rem;
+}
+
+.elevate-core-card img {
+	aspect-ratio: 16 / 10;
+	object-fit: cover;
+	width: 100%;
+}
+
+@media (max-width: 767px) {
+	.elevate-core-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
