@@ -3,15 +3,15 @@ Theme Name: Elevate Business
 Theme URI: https://github.com/davimiza1/wordpress-business-block-theme
 Author: Muhammad Dawood
 Author URI: https://github.com/davimiza1
-Description: A fast, accessible block theme for agencies, consultants, and modern service businesses.
+Description: An advanced Elementor-first hybrid theme for agencies, consultants, shops, and modern service businesses.
 Requires at least: 6.4
 Tested up to: 6.8
 Requires PHP: 7.4
-Version: 1.0.0
+Version: 2.0.0
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: elevate-business
-Tags: block-patterns, full-site-editing, custom-colors, custom-logo, featured-images, wide-blocks
+Tags: block-patterns, custom-colors, custom-logo, featured-images, wide-blocks, e-commerce, blog
 */
 
 :root {
@@ -159,3 +159,271 @@ a:focus-visible {
 	}
 }
 
+/* Hybrid theme shell */
+.elevate-container {
+	margin-inline: auto;
+	max-width: var(--elevate-container, 1180px);
+	padding-inline: clamp(1rem, 3vw, 2rem);
+	width: 100%;
+}
+
+.site-header {
+	background: var(--elevate-header-bg, rgba(255, 255, 255, 0.96));
+	border-bottom: 1px solid rgba(20, 33, 61, 0.08);
+	position: relative;
+	z-index: 50;
+}
+
+.site-header.is-sticky {
+	position: sticky;
+	top: 0;
+}
+
+.admin-bar .site-header.is-sticky {
+	top: 32px;
+}
+
+.site-header.is-transparent {
+	background: transparent;
+	border-color: transparent;
+	left: 0;
+	position: absolute;
+	right: 0;
+}
+
+.site-header__inner {
+	align-items: center;
+	display: flex;
+	gap: 2rem;
+	justify-content: space-between;
+	min-height: 80px;
+}
+
+.site-branding {
+	align-items: center;
+	color: var(--wp--preset--color--navy, #14213d);
+	display: inline-flex;
+	font-size: 1.25rem;
+	font-weight: 800;
+	gap: 0.7rem;
+	text-decoration: none;
+}
+
+.custom-logo {
+	height: auto;
+	max-height: 52px;
+	width: auto;
+}
+
+.primary-menu {
+	align-items: center;
+	display: flex;
+	gap: 1.7rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.primary-menu a {
+	color: inherit;
+	font-size: 0.95rem;
+	font-weight: 650;
+	text-decoration: none;
+}
+
+.primary-menu .sub-menu {
+	background: #fff;
+	border-radius: 12px;
+	box-shadow: var(--elevate-shadow-soft);
+	display: none;
+	list-style: none;
+	min-width: 220px;
+	padding: 0.75rem;
+	position: absolute;
+}
+
+.primary-menu li {
+	position: relative;
+}
+
+.primary-menu li:hover > .sub-menu,
+.primary-menu li:focus-within > .sub-menu {
+	display: block;
+}
+
+.menu-toggle {
+	background: transparent;
+	border: 1px solid rgba(20, 33, 61, 0.2);
+	border-radius: 10px;
+	color: #14213d;
+	display: none;
+	font: inherit;
+	padding: 0.65rem 0.8rem;
+}
+
+.site-main {
+	min-height: 55vh;
+}
+
+.elevate-content-area {
+	padding-block: clamp(3.5rem, 8vw, 7rem);
+}
+
+.elevate-content-area.has-sidebar {
+	display: grid;
+	gap: 3rem;
+	grid-template-columns: minmax(0, 1fr) 320px;
+}
+
+.entry-header {
+	margin-bottom: 2rem;
+}
+
+.entry-title {
+	font-size: clamp(2.2rem, 5vw, 4.5rem);
+}
+
+.entry-meta {
+	color: #687587;
+	display: flex;
+	flex-wrap: wrap;
+	font-size: 0.9rem;
+	gap: 1rem;
+}
+
+.entry-thumbnail img {
+	border-radius: 22px;
+	height: auto;
+	margin-bottom: 2.5rem;
+	width: 100%;
+}
+
+.elevate-post-grid {
+	display: grid;
+	gap: 1.5rem;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.elevate-card {
+	border: 1px solid #e5eaf0;
+	border-radius: 18px;
+	overflow: hidden;
+	padding: 1.5rem;
+}
+
+.elevate-card img {
+	aspect-ratio: 16/10;
+	object-fit: cover;
+	width: 100%;
+}
+
+.site-footer {
+	background: #14213d;
+	color: #c8d0df;
+	padding-block: 4rem 2rem;
+}
+
+.site-footer a {
+	color: #fff;
+}
+
+.site-footer__grid {
+	display: grid;
+	gap: 3rem;
+	grid-template-columns: 2fr 1fr 1fr;
+}
+
+.site-footer__bottom {
+	border-top: 1px solid #34415a;
+	font-size: 0.85rem;
+	margin-top: 3rem;
+	padding-top: 1.5rem;
+}
+
+/* Optional dark presentation */
+.elevate-dark {
+	--elevate-header-bg: rgba(12, 20, 35, 0.96);
+	background: #0c1423;
+	color: #dce4ef;
+}
+
+.elevate-dark h1,
+.elevate-dark h2,
+.elevate-dark h3,
+.elevate-dark h4,
+.elevate-dark .site-branding,
+.elevate-dark .primary-menu a {
+	color: #f8fafc;
+}
+
+.elevate-dark .site-header {
+	border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.elevate-dark .elevate-card,
+.elevate-dark .elevate-service-card,
+.elevate-dark .elevate-hero-card {
+	background: #162238 !important;
+	border-color: #2b3950;
+}
+
+/* WooCommerce */
+.woocommerce ul.products li.product,
+.woocommerce div.product div.images img {
+	border-radius: 16px;
+}
+
+.woocommerce ul.products li.product {
+	border: 1px solid #e5eaf0;
+	padding: 1rem 1rem 1.4rem;
+}
+
+.woocommerce span.onsale {
+	background: #e2763a;
+}
+
+.woocommerce a.button,
+.woocommerce button.button,
+.woocommerce input.button {
+	background: var(--wp--preset--color--teal, #0f766e);
+	border-radius: 999px;
+	color: #fff;
+}
+
+@media (max-width: 900px) {
+	.menu-toggle {
+		display: inline-flex;
+	}
+
+	.primary-navigation {
+		background: #fff;
+		box-shadow: var(--elevate-shadow-soft);
+		display: none;
+		left: 1rem;
+		padding: 1.25rem;
+		position: absolute;
+		right: 1rem;
+		top: calc(100% + 1px);
+	}
+
+	.primary-navigation.is-open {
+		display: block;
+	}
+
+	.primary-menu {
+		align-items: stretch;
+		flex-direction: column;
+	}
+
+	.elevate-content-area.has-sidebar,
+	.elevate-post-grid,
+	.site-footer__grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 782px) {
+	.admin-bar .site-header.is-sticky {
+		top: 46px;
+	}
+}

@@ -21,5 +21,4 @@ jobs:
       - name: Validate theme.json
         run: php -r 'json_decode(file_get_contents("theme.json"), true, 512, JSON_THROW_ON_ERROR);'
       - name: Confirm required theme files
-        run: test -f style.css && test -f theme.json && test -f templates/index.html
-
+        run: test -f style.css && test -f theme.json && test -f index.php && test -f header.php && test -f footer.php
